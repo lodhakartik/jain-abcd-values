@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-image: radial-gradient(circle at 20% 20%, rgba(232, 156, 42, 0.12), transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(168, 38, 28, 0.1), transparent 60%);
+  min-height: 100vh;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-xl px-5 py-2.5 font-semibold transition active:scale-95;
+  }
+  .btn-primary {
+    @apply btn bg-crimson text-parchment hover:bg-crimson/90 shadow-md;
+  }
+  .btn-secondary {
+    @apply btn bg-saffron text-ink hover:bg-saffron/90 shadow-md;
+  }
+  .btn-ghost {
+    @apply btn bg-parchment border border-ink/20 hover:bg-ink/5;
+  }
+  .card {
+    @apply rounded-2xl bg-parchment/90 border border-ink/10 shadow-lg backdrop-blur;
+  }
+  .chip {
+    @apply inline-block rounded-full px-2 py-0.5 text-xs font-semibold;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.reveal-fade-up {
+  opacity: 0;
+  animation-name: fadeUp;
+  animation-fill-mode: forwards;
+  animation-timing-function: ease-out;
+}
+
+.reveal-pop {
+  opacity: 0;
+  animation-name: popIn;
+  animation-fill-mode: forwards;
+  animation-timing-function: ease-out;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  left: var(--x, 50%);
+  animation: confettiFall var(--duration, 2.4s) ease-in var(--delay, 0s) forwards;
+}
+
+.confetti-piece.spin {
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+/* ---- Jain ABCD Values additions ---- */
+
+/* Memory Match: 3D flip card. The outer .flip-card sets perspective; the
+ * inner .flip-inner does the rotateY transition. When .is-flipped is on the
+ * outer card, the inner shows the front face. */
+.flip-card {
+  perspective: 800px;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 1rem;
+}
+.flip-face.back {
+  transform: rotateY(0deg);
+}
+.flip-face.front {
+  transform: rotateY(180deg);
+}
+
+/* Drag Match: gentle saffron ring on the active drop target. */
+.drag-glow {
+  box-shadow: 0 0 0 4px rgba(232, 156, 42, 0.45), 0 6px 14px rgba(58, 31, 14, 0.18);
+  background-color: rgba(232, 156, 42, 0.08);
+}
+
+/* Soft "try again" feedback — gentle horizontal shake, no harsh red. */
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.wrong-shake {
+  animation: wrongShake 0.4s ease-in-out;
+}
+
+/* Star ratings on Result screen. */
+.star-glow {
+  filter: drop-shadow(0 0 6px rgba(232, 156, 42, 0.7));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-fade-up,
+  .reveal-pop,
+  .confetti-piece,
+  .wrong-shake,
+  .flip-inner {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
